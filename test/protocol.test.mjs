@@ -24,6 +24,8 @@ test('real unified stdio lists countries and routes through Egypt and Germany of
     const list=await client.listTools();
     for(const name of ['list_countries','list_country_sources','plan_country_scan','eg_read_source_page','de_ba_job_suche','de_stepstone_get_capabilities','shared_get_public_inventory','de_public_interamt_capabilities','de_public_interamt_read','de_public_jobmensa_capabilities','de_public_jobmensa_page','de_public_jobmensa_detail','de_public_student_boards_capabilities','de_public_student_board_page','de_public_student_board_detail','de_public_student_board_resolve_external','de_public_german_boards_capabilities','de_public_german_board_inventory','de_public_german_board_detail','de_public_german_board_capture_segment','de_public_meinpraktikum_inventory','de_public_meinpraktikum_detail','de_public_organisation_directory','de_public_handwerk_inventory','de_public_handwerk_detail','de_public_state_portal_inventory','de_public_state_portal_detail','de_public_aubiplus_inventory','de_public_aubiplus_detail','shared_ror_release','shared_ror_directory'])assert.ok(list.tools.some(t=>t.name===name),name);
     assert.equal(list.tools.length,100);
+    const initial=await client.callTool({name:'list_countries',arguments:{}});
+    assert.deepEqual(Object.values(initial.structuredContent.backend_status).map(b=>b.state),Array(5).fill('idle'));
     const farCaps=await client.callTool({name:'de_public_german_boards_capabilities',arguments:{}});
     assert.ok(farCaps.structuredContent.sources.includes('far_retail'));
     assert.ok(farCaps.structuredContent.sources.includes('sap_modern'));
@@ -68,7 +70,8 @@ test('real unified stdio lists countries and routes through Egypt and Germany of
     assert.ok(list.tools.every(t=>t.annotations?.readOnlyHint===true));
     const countries=await client.callTool({name:'list_countries',arguments:{}});
     assert.equal(countries.structuredContent.countries.length,2);
-    assert.ok(Object.values(countries.structuredContent.backend_status).every(b=>b.state==='ready'));
+    const states=Object.fromEntries(Object.entries(countries.structuredContent.backend_status).map(([id,b])=>[id,b.state]));
+    assert.deepEqual(states,{egypt:'idle',ba:'idle',stepstone:'idle',public:'ready',public_de:'ready'});
     const student=await client.callTool({name:'de_public_jobmensa_capabilities',arguments:{}});
     assert.equal(student.structuredContent.source,'jobmensa');
     const refused=await client.callTool({name:'de_public_jobmensa_page',arguments:{url:'https://example.test/jobs-suchen'}});
@@ -96,6 +99,8 @@ test('real unified stdio lists countries and routes through Egypt and Germany of
     assert.equal(bad.isError,true);assert.equal(bad.structuredContent.coverage_complete,false);
     const html='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'JobPosting',title:'Synthetic role',identifier:{value:'123456'},description:'<p>'+('Full duties. '.repeat(500))+'</p>',hiringOrganization:{name:'Synthetic'},url:'https://www.stepstone.de/stellenangebote--Synthetic--123456-inline.html'})+'</script>';
     const detail=await client.callTool({name:'de_stepstone_parse_job_html',arguments:{html,source_url:'https://www.stepstone.de/stellenangebote--Synthetic--123456-inline.html'}});
+    const final=await client.callTool({name:'list_countries',arguments:{}});
+    assert.ok(Object.values(final.structuredContent.backend_status).every(b=>b.state==='ready'));
     assert.equal(detail.isError,false);assert.ok(JSON.stringify(detail.structuredContent).length>5000);
   }finally{await client.close();}
 });

@@ -1,0 +1,3202 @@
+{
+  "egypt": [
+    {
+      "name": "ats_source_capabilities",
+      "description": "Offline official Greenhouse, Lever and Ashby board contracts. Employer boards must be explicitly identified from a source census or declared employer directory; these readers are not an Egypt or global employer universe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "browser_capture_plan",
+      "description": "Discover the verified person-neutral native browser recipe for Tanqeeb or Forasna Egypt. Execution uses browser-runner.mjs inside the authorized CUA runtime with injected tabs and a trusted private checkpoint sink. No browser launch, session export, CAPTCHA bypass, arbitrary URL fetch, application or candidate ranking. Native filtering requires returned card membership and exact continuation checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "tanqeeb",
+              "forasna"
+            ]
+          },
+          "work_model": {
+            "default": "part_time",
+            "type": "string",
+            "enum": [
+              "part_time",
+              "internship",
+              "freelance_project",
+              "all"
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "freelance_source_capabilities",
+      "description": "Offline contracts for public Freelancer projects and approval-gated Upwork marketplace reads. Reports source access requirements and budget/pagination limits; does not create accounts, obtain tokens or verify payment access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "jobicy_location_taxonomy",
+      "description": "Read current official Jobicy location slugs. Egypt was absent on 2026-10-09; never invent geo=egypt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "parse_rendered_board_page",
+      "description": "Parse selected public DOM acquired in the operator-authorized browser using browser-extract.mjs. Does not operate the browser or fetch a URL. Preserves cards, observed next link, stable IDs and full description plus requirements for details. Operator-supplied provenance; acquisition is not review. No cookies/session state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "wuzzuf",
+              "forasna",
+              "arabjobs",
+              "tanqeeb",
+              "akhtaboot"
+            ]
+          },
+          "capture": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "page",
+                  "detail"
+                ]
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "html": {
+                "type": "string",
+                "maxLength": 8000000
+              }
+            },
+            "required": [
+              "url",
+              "kind",
+              "captured_at",
+              "html"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "source",
+          "capture"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_employer_board",
+      "description": "Read a public board identified by its exact official employer board token. Preserves stable IDs, complete returned descriptions, native fields and raw pagination. No keyword, role, skills, salary or candidate filter. Lever alone accepts optional commitments: exact labels observed in this employer board taxonomy, repeated as case-sensitive OR parameters. Keep the unfiltered missing/mixed/other-label complement; labels do not prove compatible hours. Greenhouse/Ashby expose whole-board snapshots; Lever uses skip/limit pages. Failed reads are source_limited, never zero jobs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "greenhouse",
+              "lever",
+              "ashby"
+            ]
+          },
+          "board": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "region": {
+            "default": "global",
+            "type": "string",
+            "enum": [
+              "global",
+              "eu"
+            ]
+          },
+          "skip": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "limit": {
+            "default": 100,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "commitments": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        "required": [
+          "source",
+          "board"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_employer_job_detail",
+      "description": "Read one exact public Greenhouse or Lever posting by source board token and source ID, checking returned identity and retaining full native text. Ashby has no documented individual public detail endpoint; use its complete board response. No application form, candidate data or contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "greenhouse",
+              "lever"
+            ]
+          },
+          "board": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "region": {
+            "default": "global",
+            "type": "string",
+            "enum": [
+              "global",
+              "eu"
+            ]
+          },
+          "job_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "source",
+          "board",
+          "job_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_freelance_project_detail",
+      "description": "Read one public client-project description by source ID: numeric Freelancer ID or approved Upwork job ID. Source identity and public scope must match. Does not retrieve profiles, bids, files, contracts or private financial records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "freelancer",
+              "upwork"
+            ]
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9_~=-]+$"
+          }
+        },
+        "required": [
+          "source",
+          "project_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_freelance_projects",
+      "description": "Read one client-project page without role/skill filters, including complete returned descriptions and budget terms. Freelancer public active-project GET optionally takes paired aware RFC3339 from_time/to_time: native dates constrain UPDATE activity, not new creation. Retain exact original submission screening and raw pagination; missing/conflicting dates remain undetermined. Hourly commitment is a billing limit, not proven minimum workload. Upwork custom API is separately approval-gated and accepts no time filters. No bid, contact, payment, account extras or arbitrary query.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "freelancer",
+              "upwork"
+            ]
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "from_time": {
+            "type": "string",
+            "maxLength": 128,
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "to_time": {
+            "type": "string",
+            "maxLength": 128,
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_public_api_jobs",
+      "description": "Read one complete native Arbeitnow or The Muse public API page, preserving every returned description. Arbeitnow starts at page1; The Muse starts at page0. Echo exact returned next_url for continuation. No title, role or keyword filters. The Muse needs registered app credentials in machine-local THEMUSE_API_KEY for production; testing=true is only a bounded anonymous capability test. An API page is not original-date proof or a historical census.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "arbeitnow",
+              "themuse"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "next_url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          },
+          "testing": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_remote_feed",
+      "description": "Read an unfiltered public remote feed: Remotive, Remote OK, We Work Remotely RSS, Working Nomads exposed inventory, or Himalayas global cursor page. Keeps all returned descriptions and source terms. No title, keyword, skill or salary filter. Source snapshots, unknown hours and worldwide labels never establish Egypt eligibility or whole-market coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "remotive",
+              "remoteok",
+              "weworkremotely",
+              "workingnomads",
+              "himalayas_global"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_saved_board_capture",
+      "description": "Read an immutable public DOM checkpoint saved by the loopback-only CUA handoff by egypt-job-capture. Accepts only a SHA-256 receipt, never arbitrary files. Rehashes and reparses the original. Operator evidence is not individual review or completed market coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "receipt_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_source_detail",
+      "description": "Read a canonical WUZZUF, Forasna, ArabJobs, Tanqeeb, Akhtaboot or Bayt Egypt job or Mostaql project. Blocked HTTP is source_limited. Full text is acquisition evidence, not a model review or fit decision. No submission or contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "wuzzuf",
+              "forasna",
+              "arabjobs",
+              "tanqeeb",
+              "akhtaboot",
+              "bayt",
+              "mostaql"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_source_page",
+      "description": "Read one public source page. WUZZUF uses its verified public JSON:API search and full-description hydration, blank query with Egypt and optional native work model. Forasna HTTP is source_limited; use operator-authorized public DOM handoff. ArabJobs, Tanqeeb and Akhtaboot Egypt (explicit HTTP limits or authorized DOM fallback), Bayt Egypt, Himalayas EG including worldwide, Jobicy global seven-day cursor feed, Mostaql client projects. No keyword/role/seniority filters. Acquisition is not review or coverage completion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "wuzzuf",
+              "forasna",
+              "arabjobs",
+              "tanqeeb",
+              "akhtaboot",
+              "bayt",
+              "himalayas",
+              "jobicy",
+              "mostaql"
+            ]
+          },
+          "page": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "work_model": {
+            "type": "string",
+            "enum": [
+              "full_time",
+              "part_time",
+              "freelance",
+              "freelance_project",
+              "contract_temp",
+              "consultant",
+              "internship",
+              "shift_based",
+              "volunteering"
+            ]
+          },
+          "continuation_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "remote_source_capabilities",
+      "description": "Offline source contracts, attribution, date/history limits and pagination for broad worldwide remote feeds. Country access, part-time hours, experience and actual income require individual review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "wuzzuf_work_model_taxonomy",
+      "description": "Read every native WUZZUF work-model facet for the blank-query Egypt inventory. Verify counts and unknown/mixed partitions before a full-supply run; native type labels do not establish compatible hours or fit. Undocumented public frontend contract, no authentication.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "ba": [
+    {
+      "name": "ausbildung_suche",
+      "description": "Ausbildungsplätze und duale Studiengänge in Deutschland durchsuchen.\n\nWANN NUTZEN:\n- Ausbildungsplätze in einem Beruf oder Ort suchen\n- Duale Studiengänge finden\n- Beamtenausbildungen recherchieren\n\nFILTER: sty=0 für Ausbildung, sty=1 für Duales Studium, sty=2 für Beamtenausbildung.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sty": {
+            "description": "0=Ausbildung, 1=Duales Studium, 2=Beamtenausbildung",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "ids": {
+            "description": "Kommagetrennte Berufs-IDs",
+            "type": "string"
+          },
+          "re": {
+            "description": "Region/Bundesland-Kürzel",
+            "type": "string"
+          },
+          "ort": {
+            "description": "Ort oder PLZ",
+            "type": "string"
+          },
+          "uk": {
+            "description": "Umkreis in km",
+            "type": "number"
+          },
+          "page": {
+            "description": "Seite",
+            "type": "number"
+          },
+          "size": {
+            "description": "Ergebnisse pro Seite (default: 25)",
+            "type": "number"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "coaching_suche",
+      "description": "Coaching- und Aktivierungsangebote (AVGS-Maßnahmen) der Bundesagentur für Arbeit durchsuchen.\n\nWANN NUTZEN:\n- AVGS-geförderte Coachings finden\n- Bewerbungscoaching oder Existenzgründungsberatung suchen\n- Einzel- vs. Gruppencoaching filtern (mna=1 für Einzel)\n- Maßnahmen zur Heranführung an den Arbeitsmarkt finden",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mz": {
+            "description": "Maßnahmeziel (z.B. 'SA 01'=Heranführen an Arbeitsmarkt)",
+            "type": "string"
+          },
+          "sw": {
+            "description": "Suchwort",
+            "type": "string"
+          },
+          "re": {
+            "description": "Region",
+            "type": "string"
+          },
+          "ort": {
+            "description": "Ort oder PLZ",
+            "type": "string"
+          },
+          "uk": {
+            "description": "Umkreis in km",
+            "type": "number"
+          },
+          "mna": {
+            "description": "0=Gruppe, 1=Einzelcoaching",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "page": {
+            "description": "Seite",
+            "type": "number"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "gehalt_regionen",
+      "description": "Verfügbare Regionen des Entgeltatlas mit IDs abrufen. Die IDs können als r-Parameter in gehalt_suche verwendet werden.\n\nWANN NUTZEN:\n- Regionale Gehaltsvergleiche vorbereiten\n- Regions-IDs für gehalt_suche nachschlagen",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "gehalt_suche",
+      "description": "Median-Gehälter nach Beruf (KldB-2010-Code) abfragen. Zeigt was Beschäftigte in Deutschland typischerweise verdienen, aufgeschlüsselt nach Region, Geschlecht, Alter und Branche.\n\nWANN NUTZEN:\n- Gehalt eines bestimmten Berufs nachschlagen\n- Gehaltsvergleiche nach Region, Geschlecht oder Alter\n- Branchenspezifische Gehälter ermitteln\n\nHINWEIS: Nutze die KldB-Codes aus den Instructions oder frage den User nach dem Beruf.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kldb": {
+            "type": "string",
+            "description": "KldB-2010-Code des Berufs (3-5 Stellen, z.B. '43412' für Softwareentwicklung)"
+          },
+          "l": {
+            "description": "Leistungsniveau: 1=Helfer, 2=Fachkraft, 3=Spezialist, 4=Experte",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "r": {
+            "description": "Regionscode (1=Deutschland, 2=Ost, 3=West, 4-19=Bundesländer)",
+            "type": "string"
+          },
+          "g": {
+            "description": "Geschlecht: 1=Gesamt, 2=Männlich, 3=Weiblich",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "a": {
+            "description": "Alter: 1=Alle, 2=unter 25, 3=25-54, 4=55+",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "b": {
+            "description": "Branche (1=Alle, 2-11=spezifische)",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 11
+          }
+        },
+        "required": [
+          "kldb"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "job_details",
+      "description": "Retrieve and preserve a full native BA detail record using hashId from job_suche. Uses the working v4 details route; description may be absent and is never fabricated.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hashId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "hashId"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "job_suche",
+      "description": "Read one BA v6 job page with all workplaces, native dates/flags and explicit pagination evidence. Omit was to enumerate without keyword filtering. Offering types 1 and 34 are separate partitions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "was": {
+            "description": "Optional source search term; omit for an unfiltered inventory.",
+            "type": "string"
+          },
+          "wo": {
+            "description": "Source locality or postcode. Inspect resolved_location before counting coverage.",
+            "type": "string"
+          },
+          "umkreis": {
+            "description": "Source radius in kilometres.",
+            "type": "number",
+            "minimum": 0
+          },
+          "angebotsart": {
+            "default": 1,
+            "description": "1=Arbeit, 2=Selbständigkeit, 4=Ausbildung, 34=Praktikum. Separate partitions; 1 is not all offerings.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 4
+              },
+              {
+                "type": "number",
+                "const": 34
+              }
+            ]
+          },
+          "arbeitszeit": {
+            "description": "Native hours flags, e.g. vz/tz/ho/mj. No inferred worker fit.",
+            "type": "string"
+          },
+          "befristung": {
+            "description": "Native 1=fixed-term, 2=indefinite.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              }
+            ]
+          },
+          "veroeffentlicht_seit": {
+            "description": "Native age in days; not an exact publication instant filter.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "page": {
+            "default": 1,
+            "description": "One-based source page; there is no frozen snapshot/cursor.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "size": {
+            "default": 25,
+            "description": "Native page size 1–100.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "studienfelder",
+      "description": "Alle Studienfelder mit IDs abrufen. Die IDs können als sfe-Parameter in studium_suche verwendet werden.\n\nWANN NUTZEN:\n- Studienfeld-IDs für studium_suche nachschlagen\n- Überblick über verfügbare Studienbereiche",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "studium_suche",
+      "description": "Studiengänge an deutschen Hochschulen durchsuchen. Filtert nach Studiengang, Studienfeld, Region, Abschluss und Hochschulart.\n\nWANN NUTZEN:\n- Studiengänge zu einem Fach suchen\n- Bachelor/Master-Programme vergleichen\n- Hochschulen in einer Region finden\n- Duale Studiengänge suchen (smo=5)\n\nWICHTIG: Mindestens ein Parameter (sw, sfe oder smo=5) muss gesetzt sein!",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sw": {
+            "description": "Suchwort",
+            "type": "string"
+          },
+          "sfe": {
+            "description": "Studienfeld-ID (aus studienfelder)",
+            "type": "string"
+          },
+          "re": {
+            "description": "Region/Bundesland",
+            "type": "string"
+          },
+          "uk": {
+            "description": "Umkreis in km",
+            "type": "number"
+          },
+          "abg": {
+            "description": "Abschluss: 'bachelor', 'master', 'staatsexamen'",
+            "type": "string"
+          },
+          "hsa": {
+            "description": "Hochschulart: 'uni', 'fh'",
+            "type": "string"
+          },
+          "smo": {
+            "description": "5=Dual",
+            "type": "number"
+          },
+          "pg": {
+            "description": "Seite",
+            "type": "number"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "weiterbildung_suche",
+      "description": "Weiterbildungskurse und Umschulungen durchsuchen. Filtert nach Thema, Region, Unterrichtsform und Bildungsgutschein.\n\nWANN NUTZEN:\n- Weiterbildungen zu einem Thema finden\n- Kurse mit Bildungsgutschein-Förderung suchen (bg=true)\n- E-Learning oder Präsenzkurse filtern\n- Umschulungen in einer Region finden",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sw": {
+            "description": "Suchwort (Kursthema, Anbieter)",
+            "type": "string"
+          },
+          "re": {
+            "description": "Region",
+            "type": "string"
+          },
+          "ort": {
+            "description": "Ort oder PLZ",
+            "type": "string"
+          },
+          "uk": {
+            "description": "Umkreis in km",
+            "type": "number"
+          },
+          "uz": {
+            "description": "Unterrichtszeit: 1=Ganztägig, 2=Teilzeit",
+            "type": "number"
+          },
+          "uf": {
+            "description": "Unterrichtsform: 1=Präsenz, 2=E-Learning, 3=Blended",
+            "type": "number"
+          },
+          "bg": {
+            "description": "Nur mit Bildungsgutschein förderbar",
+            "type": "boolean"
+          },
+          "page": {
+            "description": "Seite",
+            "type": "number"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "public_de": [
+    {
+      "name": "aubiplus_detail",
+      "description": "Read an exact acquired AUBI-plus public advert with matching native kind/ID, canonical/OpenGraph, complete header/body/sidebar and separately published application information. Keep strict UTF-8 text and report malformed published JSON-LD without repairing or promoting clocks. Related jobs, account/share/bookmark controls and navigation are excluded. Employer originals, nontext requirements, actual application forms, worksite/model eligibility and current active status need separate review. No application, source script, cookie, media, map, contact or account request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "aubiplus_inventory",
+      "description": "Read a complete AUBI-plus native German all-offering, student-internship or working-student page without career keywords. Preserve all grouped offer occurrences and context, native scope/country/highlighted page and acquired next URI. Plaetze totals are not qualified unique-advert counts; groups overlap and student labels include EQ/school/retraining. Continuation requires initial counter and exact acquired next URI; moving counts refuse. No count/page arithmetic, login, application, cookie, subscription, source script or contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "student_internship",
+              "working_student"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "first_page_total": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "continuation_url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "ausbildung_detail",
+      "description": "Read one exact acquired public Ausbildung.de internship advert. Match canonical/vacancy identity and preserve the complete portal main text, native links/media references and separate structured data. University internships occur inside the school-labelled section; assess each role. Portal mirrors can outlive employer originals. No external link, application, account, source script, cookie, media, contact or form request; body acquisition is not current employer status, human fit, enrolment or original-week qualification.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "ausbildung_inventory",
+      "description": "Read a whole unfiltered native Ausbildung.de internship catalogue page. Initial public HTML and separately qualified anonymous read-only getInternshipSearchResults POST retain every primary card, both results/place counters, default source geography and exact native from continuation. Bind later pages to acquired counters and protocol revision; reject drift, short pages, unknown filters and deployment changes. The school-section URL and internship labels do not prove school-only or university eligibility. No keyword, arbitrary server action, credential, cookie, source script, application, account or contact request. A terminal sample is not complete coverage or a verified week.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999980,
+            "multipleOf": 20
+          },
+          "native_binding": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "const": "ausbildung_de"
+              },
+              "catalogue": {
+                "type": "string",
+                "const": "https://www.ausbildung.de/schuelerpraktikum/stellen/"
+              },
+              "protocol_sha256": {
+                "type": "string",
+                "const": "2a3916610a6dcb25d4ff77510fd21b01119f1685d8bf530a59035f430567d40c"
+              },
+              "resultsCount": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 10000000
+              },
+              "vacanciesCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "countryEntryCode": {
+                "type": "string",
+                "const": "DE"
+              }
+            },
+            "required": [
+              "source",
+              "catalogue",
+              "protocol_sha256",
+              "resultsCount",
+              "vacanciesCount",
+              "countryEntryCode"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "german_board_capture_segment",
+      "description": "Read one immutable consumer segment from a complete native public URI-discovery capture. Requires the exact content-addressed capture ID from a prior large native sitemap read and the same explicitly private configured capture directory. No network or arbitrary file path. Segments are not provider pagination; URI counts include expired adverts and never prove active jobs or frozen coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "capture_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "segment_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "capture_id",
+          "segment_index"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "german_board_detail",
+      "description": "Read one complete permitted public German board detail. Exact source/origin/path/query guards and current robots apply. Static native links or independently verified native numeric page/offset/count contracts drive continuation; no role keywords. Preserve all API requirements fields, original versus renewal/activation/feed clocks, and incomplete feed items. The observed500-item RSS retention does not establish a full week. EnglishJobs exposes metadata only and never emits or bypasses signed clickouts. Berlin requires all native categories; the root returns a category catalogue. Jobware sitemap and separately permitted iframe bodies are preserved. XING retains actual native queries, external cards, unresolved caps and ambiguous literal-location scope; large URI discovery uses explicit immutable consumer segments, never fake provider pages. get in Engineering uses its published anonymous openV2 GET continuation, not ignored SSR start queries. Zenjob retains whole visible shift notes, native page links and separate shift/publication dates; shift supply is not a working-student contract. Frankfurt campus portal retains every primary card, enabled continuation, separately typed employer context and qualified published HTML/PDF text alternatives; denied PDFs/viewers are not fetched. FAR uses only its first-party anonymous read POST endpoints for whole company metadata, non-preview primary and separate public CMS sections; no hydration key or application request. No login, application, save, email, subscription or account action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "absolventa",
+              "academics",
+              "stellenanzeigen",
+              "yourfirm",
+              "germantechjobs",
+              "bund_de",
+              "jobs_de",
+              "jobware",
+              "berlinstartupjobs",
+              "englishjobs",
+              "xing",
+              "getinengineering",
+              "zenjob",
+              "swffm",
+              "far_retail",
+              "sap_modern",
+              "join"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "german_board_inventory",
+      "description": "Read one complete permitted public German board inventory. Exact source/origin/path/query guards and current robots apply. Static native links or independently verified native numeric page/offset/count contracts drive continuation; no role keywords. Preserve all API requirements fields, original versus renewal/activation/feed clocks, and incomplete feed items. The observed500-item RSS retention does not establish a full week. EnglishJobs exposes metadata only and never emits or bypasses signed clickouts. Berlin requires all native categories; the root returns a category catalogue. Jobware sitemap and separately permitted iframe bodies are preserved. XING retains actual native queries, external cards, unresolved caps and ambiguous literal-location scope; large URI discovery uses explicit immutable consumer segments, never fake provider pages. get in Engineering uses its published anonymous openV2 GET continuation, not ignored SSR start queries. Zenjob retains whole visible shift notes, native page links and separate shift/publication dates; shift supply is not a working-student contract. Frankfurt campus portal retains every primary card, enabled continuation, separately typed employer context and qualified published HTML/PDF text alternatives; denied PDFs/viewers are not fetched. FAR uses only its first-party anonymous read POST endpoints for whole company metadata, non-preview primary and separate public CMS sections; no hydration key or application request. No login, application, save, email, subscription or account action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "absolventa",
+              "academics",
+              "stellenanzeigen",
+              "yourfirm",
+              "germantechjobs",
+              "bund_de",
+              "jobs_de",
+              "jobware",
+              "berlinstartupjobs",
+              "englishjobs",
+              "xing",
+              "getinengineering",
+              "zenjob",
+              "swffm",
+              "far_retail",
+              "sap_modern",
+              "join"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "german_boards_capabilities",
+      "description": "Offline original public list/feed/API/full-detail contracts for Absolventa, academics, stellenanzeigen.de, Yourfirm, GermanTechJobs service.bund.de, Jobs.de, Jobware, BerlinStartupJobs EnglishJobs metadata and anonymous native XING records, get in Engineering and Zenjob public shifts, plus the official Frankfurt student portal and the native Frankfurt Airport Retail board. Describes complete native category discovery, numeric pagination, distinct clocks, permitted iframes, metadata-only redirect barriers and feed-history limits; no network or account action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "gulp_detail",
+      "description": "Read the complete public native GULP job-detail JSON for one exact acquired C-prefixed job URI. Reconcile native identities and retain description, responsibilities, skills, benefits, schedule, salary and separately published JobPosting, including conflicting fields and malformed-schema diagnostics. Preserve UTF-8 strictly; preview text is not a primary. Return text-only role sections without executing source HTML. Public recruiter contact data is evidence, never permission to contact. No account, cookies, application, media, source-script, contact, employer-original or form request; body acquisition is not human review or student eligibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "gulp_inventory",
+      "description": "Read one complete native anonymous GULP/Randstad Professional job-search page, using its published read-only POST search interface and fixed native twenty-record zero-based pagination. Preserve every record and original counter; later pages require that acquired counter and reject count drift, short pages or duplicate identities. No career query or geography/model/remote filtering. TEMP_JOB/PERM_JOB are placement contracts, not student-model proof. Metadata previews and raw clocks never establish full descriptions, original-week coverage, Germany remote permission or personal fit. Current robots and conservative wildcard guards apply; no cookies, credentials, account, application, contact or source-script request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 499999
+          },
+          "first_page_total": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "handwerk_detail",
+      "description": "Read one independently obtained standalone public ODAV chamber offer on the qualified Wiesbaden or Unterfranken origin for personal noncommercial research. Preserve complete primary main/header and distinguish related jobs/firm context from role requirements. Native primary headers can add full-time conditions omitted by central Radar fields. Other chamber/WP/redirect references remain unverified. No source-script, consent, vCard, map, contact, application, cookie or account request; no original-clock, university-recognition or personal-fit inference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          },
+          "personal_noncommercial_use": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "url",
+          "personal_noncommercial_use"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "handwerk_inventory",
+      "description": "Read one whole native Handwerk Radar internship or apprenticeship offer page for an explicit postcode/radius and personal noncommercial use. Preserve every variable/overlapping source row, matching inline offer fields and actual native continuation with unknown exact total. A circle is not Hesse/Germany coverage. Firm directories are not vacancy supply; no career, skill, employer or degree query. Inline fields can omit standalone primary requirements. No source script, cookie, session, application, contact or account request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "internships",
+              "apprenticeships"
+            ]
+          },
+          "postal_code": {
+            "type": "string",
+            "pattern": "^[0-9]{5}$"
+          },
+          "radius_km": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "first_native_pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "personal_noncommercial_use": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "scope",
+          "postal_code",
+          "personal_noncommercial_use"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "interamt_capabilities",
+      "description": "Offline official Interamt API scope, credentials, fixed GET operations and customer/MultiMandant restrictions. No request or account action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "interamt_read",
+      "description": "Read one approved Interamt customer/multi-agency/internship array or exact numeric detail. Requires locally approved key and explicit provider API base. Agency list is not all Germany. No arbitrary URL, query, write, credential argument or browser fallback.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "agency_list",
+              "multi_agency",
+              "internships",
+              "detail"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "jobmensa_capabilities",
+      "description": "Offline public Jobmensa list/detail scope, native fields, capture setup and limitations. No network or candidate action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "jobmensa_detail",
+      "description": "Read one complete public Jobmensa detail after checking current robots policy. Exact HTTPS host and native paths only. No career-keyword inventory, guessed continuation, login, application, email or subscription. Native category, date, hours and remote metadata remain unverified applicant constraints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "jobmensa_page",
+      "description": "Read one complete public Jobmensa page after checking current robots policy. Exact HTTPS host and native paths only. No career-keyword inventory, guessed continuation, login, application, email or subscription. Native category, date, hours and remote metadata remain unverified applicant constraints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "meinpraktikum_detail",
+      "description": "Read one exact public MeinPraktikum advert for personal noncommercial research. Reconcile its parent job UUID, selected location-vacancy UUID, current title, complete public advert container and full native role fields. Old URL slug text is not the current title/date/employer. Retain company benefits and source clocks separately; nontext media stays unverified. No application controls, source scripts, user hydration or session state exported; no apply/contact/media request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          },
+          "personal_noncommercial_use": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "url",
+          "personal_noncommercial_use"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "meinpraktikum_inventory",
+      "description": "Read one whole native MeinPraktikum internship or student-job scope page through its anonymous first-party read service. Requires explicit personal noncommercial use. One-based native pages and exact group totals are preserved with every child location/UUID; no role or interest query. Broader school/foreign/thesis models remain source evidence for later objective review. Source dates are not verified original publication or week coverage. No account, application, subscription or source-script operation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "internships",
+              "working_student"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "personal_noncommercial_use": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "scope",
+          "personal_noncommercial_use"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "organisation_directory",
+      "description": "Read public German organisation discovery seeds for personal noncommercial job research: the official personal-use HRK university TSV or one native GVP staffing-member metadata page. These are organisations, not vacancies or verified workplaces. Preserve native homepages without repair and main-address state without campus inference. GVP anonymous public CSRF stays in memory; protected details/challenges are never requested or solved. No account, contact, application or source dataset redistribution.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "enum": [
+              "higher_education",
+              "staffing_members"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "personal_noncommercial_use": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "directory",
+          "personal_noncommercial_use"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "state_portal_detail",
+      "description": "Read an exact acquired Berlin public portal advert with matching native ID, canonical/OpenGraph and whole main/header; preserve published JobPosting and unfetched references separately. Portal mirror and employer original can have different IDs/deadlines/worksites. Nontext media, attachments, actual application materials and Germany remote permission remain unverified. No account, apply, source script, map, contact or media request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "const": "berlin"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "provider",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "state_portal_inventory",
+      "description": "Read one complete native Berlin state-portal all-supply or student-entry page. Exact native offsets, selected filter, original total and numbered continuation reconcile; weiter can drop the student filter. Student scope includes school/professional placements, and unfiltered complement remains required. Berlin portal can list outside-Berlin worksites. Dates/deadlines are source labels, not original-clock/week/eligibility verdicts. No keyword, script, session, account, application, email or subscription.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "const": "berlin"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "student_entry"
+            ]
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "first_page_total": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "provider",
+          "scope"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "student_board_detail",
+      "description": "Read one public StudentJob or YoungCapital detail with current robots and exact native paths. Lists retain all native cards, actual continuation, filters, counts and ambiguous/promoted records. Details preserve complete visible description plus conflicting JSON-LD; URL ID is authoritative over placeholder schema IDs. External resolution only HEADs the native redirect when policy permits, never fetches its target. No keyword census, apply, login, save, subscription, email or profile action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "studentjob",
+              "youngcapital"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "student_board_page",
+      "description": "Read one public StudentJob or YoungCapital page with current robots and exact native paths. Lists retain all native cards, actual continuation, filters, counts and ambiguous/promoted records. Details preserve complete visible description plus conflicting JSON-LD; URL ID is authoritative over placeholder schema IDs. External resolution only HEADs the native redirect when policy permits, never fetches its target. No keyword census, apply, login, save, subscription, email or profile action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "studentjob",
+              "youngcapital"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "student_board_resolve_external",
+      "description": "Read one public StudentJob or YoungCapital resolve_external with current robots and exact native paths. Lists retain all native cards, actual continuation, filters, counts and ambiguous/promoted records. Details preserve complete visible description plus conflicting JSON-LD; URL ID is authoritative over placeholder schema IDs. External resolution only HEADs the native redirect when policy permits, never fetches its target. No keyword census, apply, login, save, subscription, email or profile action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "studentjob",
+              "youngcapital"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "student_boards_capabilities",
+      "description": "Offline original StudentJob/YoungCapital public Germany list/detail/native redirect contracts and limits; no network or account action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "stepstone": [
+    {
+      "name": "get_capabilities",
+      "description": "Check current provider robot policy, available routes and exact coverage limitations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_job_details",
+      "description": "Read a public inline vacancy by exact URL or stored session/index. Return full untruncated job text, all structured locations, worker types, original dates, salary and sections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_url": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "job_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "job_query": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "parse_job_html",
+      "description": "Parse supplied vacancy HTML offline; keep full source description and exact metadata without invented dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "html",
+          "source_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "parse_listing_html",
+      "description": "Parse HTML supplied by the caller from an authorized source. Import parsing does not establish retrieval permission or complete coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "requested_page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "html",
+          "source_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "search_location_page",
+      "description": "Read one geography-only page when current robot policy permits it. Current filtered/paginated routes are prohibited: returns a structured error, never false empty success.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "zip_code": {
+            "type": "string",
+            "pattern": "^[0-9]{5}$"
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "age_days": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              7
+            ],
+            "default": 7
+          }
+        },
+        "required": [
+          "zip_code"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "public": [
+    {
+      "name": "detect_company_ats",
+      "description": "Detect a company's public ATS from its domain and return open roles when discoverable. Covers Greenhouse, Lever, Ashby, Workday, and Rippling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Company domain, for example stripe.com."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Optional explicit ATS slug when it differs from the domain."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "dvinci_capabilities",
+      "description": "Offline original anonymous d.vinci publication contracts, permitted portal seeds and limitations. Separate from protected account REST and application APIs. No network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "dvinci_detail",
+      "description": "Read the exact native publication ID through documented singular public GET /jobPublication/show/{id}.json. Preserve full rendered ad sections, raw variants, all company description fields and native dates/labels. Never follow application URLs, call protected account REST or infer person fit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "portal_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Independently identified official employer HTTPS <tenant>.dvinci-hr.com origin, optionally /portal/<name>, or an explicitly verified custom origin in capabilities. No account, job or application URL."
+          },
+          "publication_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[1-9][0-9]{0,15}$",
+            "description": "Exact native publication ID returned by inventory; distinct from jobOpening.id."
+          }
+        },
+        "required": [
+          "portal_url",
+          "publication_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "dvinci_inventory",
+      "description": "Read every current regular-publication row from one independently verified employer portal through its documented public list. Compact metadata by default; include_body additionally preserves all full rendered/raw/company body variants. No role, keyword, geography, target-group or language filtering. No inferred original dates or person fit; one portal is not country/weekly coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "portal_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Independently identified official employer HTTPS <tenant>.dvinci-hr.com origin, optionally /portal/<name>, or an explicitly verified custom origin in capabilities. No account, job or application URL."
+          },
+          "include_body": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "portal_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "fetch_company_ats_jobs",
+      "description": "Fetch jobs from a known public ATS for a company domain. Covers Greenhouse, Lever, Ashby, Workday, and Rippling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "ats": {
+            "type": "string",
+            "enum": [
+              "greenhouse",
+              "lever",
+              "ashby",
+              "workday",
+              "rippling",
+              "auto"
+            ],
+            "default": "auto"
+          },
+          "slug": {
+            "type": "string",
+            "description": "Optional explicit ATS slug."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional local filter over title, department, location, and URL."
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional local location filter."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "fetch_personio_jobs",
+      "description": "Fetch public Personio jobs from a company Personio subdomain, when XML feed is enabled.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subdomain": {
+            "type": "string",
+            "description": "The Personio company subdomain, for example example for example.jobs.personio.de."
+          },
+          "query": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "subdomain"
+        ]
+      }
+    },
+    {
+      "name": "fetch_recruitee_jobs",
+      "description": "Fetch public Recruitee jobs from a company Recruitee subdomain when the public offers API is enabled.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subdomain": {
+            "type": "string",
+            "description": "The Recruitee company subdomain, for example example for example.recruitee.com."
+          },
+          "query": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "subdomain"
+        ]
+      }
+    },
+    {
+      "name": "fetch_smartrecruiters_jobs",
+      "description": "Fetch public SmartRecruiters postings for one company identifier. Optional detail expansion includes fuller posting text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "description": "SmartRecruiters company identifier, for example SmartRecruiters or Visa."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional local filter over title/description/location."
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional local location filter."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25
+          },
+          "include_details": {
+            "type": "boolean",
+            "description": "If true, fetch each posting detail for fuller text. Keep limits small."
+          }
+        },
+        "required": [
+          "company"
+        ]
+      }
+    },
+    {
+      "name": "fetch_workable_jobs",
+      "description": "Fetch public Workable jobs for one company slug from apply.workable.com. Company-targeted and read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Workable company slug from apply.workable.com/<slug>."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional local filter over title/description/location."
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional local location filter."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      }
+    },
+    {
+      "name": "get_public_inventory",
+      "description": "Capture every record in one native page/feed with unmodified source metadata and full descriptions. No keyword or role filtering. Complete current response is not a historical archive. Metadata cards can be followed by snapshot detail retrieval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "arbeitnow",
+              "remotive",
+              "remoteok",
+              "himalayas",
+              "themuse",
+              "personio",
+              "recruitee"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "country": {
+            "type": "string"
+          },
+          "employment_type": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "worldwide": {
+            "type": "boolean"
+          },
+          "seniority": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "subdomain": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]*$"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en"
+            ],
+            "description": "Personio native description locale, not a country, working language or vacancy filter. Default de; retain missing translations and reconcile native IDs across locales."
+          },
+          "metadata_only": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_public_job_from_snapshot",
+      "description": "Retrieve the full captured description and original metadata without a new provider request. Snapshots are process-local and expire; missing snapshots are explicit errors. A quarantined missing-ID record can be inspected by record_index alone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "snapshot_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "record_index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "snapshot_id"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "source_id"
+            ]
+          },
+          {
+            "required": [
+              "record_index"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "jobshop_capabilities",
+      "description": "Offline original Jobshop SSR/CMS source contracts and independently verified employer origins; no account/search-key operation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "jobshop_detail",
+      "description": "Read an exact acquired native posting URI on an independently qualified Fraport or Haema origin. Preserve every complete primary CMS job-data section, separate sanitized full main/context, schema/native clocks and form labels. Legacy/vendor redirects are Fraport-only; cross-employer and application routes refuse. No source scripts, search credentials, accounts, application or contact request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_url": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Exact acquired canonical UUID, or Fraport-only read-only public offer-redirect URI."
+          }
+        },
+        "required": [
+          "job_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "jobshop_inventory",
+      "description": "Read every unfiltered native SSR posting reference and reconcile native anchors/titles with an independent whole-board count. Never use client placeholders or hydration search keys. One employer is not a historical week or country census.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "career_origin": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact independently verified employer origin from capabilities; no path or filters."
+          }
+        },
+        "required": [
+          "career_origin"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "onlyfy_capabilities",
+      "description": "Offline original onlyfy.jobs native inventory/full-ad contracts and employer-seed requirements. Distinct from authenticated account REST and legacy published-handle feeds. No network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "onlyfy_detail",
+      "description": "Read one exact returned native job URL and its verified complete public HTML frame. The shell schema summary is never a full description. Keep primary main content, additional export variants, native identifiers/date/remote fields separately. No script, account API, application, print/PDF, contact or subscription request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_url": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Exact native <tenant>.onlyfy.jobs/en|de/job/<handle> URL from inventory; optional native page-only back-navigation reference."
+          }
+        },
+        "required": [
+          "job_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "onlyfy_inventory",
+      "description": "Read one complete native unfiltered career page. Reconcile every posting handle with advertised range, current page, initial total and actual next-button state. Preserve all native cards and facts; no role, geography, language-of-job, candidate or title selection. One board/page is not a country census or historical week.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact independently identified HTTPS <tenant>.onlyfy.jobs/en or /de native career board, without query, account or application path."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "default": 1
+          },
+          "first_page_total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Actual first-page total; required for native continuation after page1."
+          }
+        },
+        "required": [
+          "board_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "oracle_capabilities",
+      "description": "Offline original Oracle Candidate Experience list/detail contracts, qualified external sites and explicit source limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "oracle_detail",
+      "description": "Read an exact public posting from a qualified Oracle external site. Preserve full public description sections, locations, distinct job/requisition IDs and raw dates/contracts. Internal descriptions and application controls are not exported.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_url": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "job_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "oracle_inventory",
+      "description": "Read one complete native whole-site or Germany inventory page. Reconcile the inner job total and offset; the outer search-container count is not the job count. No role, date, candidate or department filter.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact independently qualified external career site from capabilities."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "DE"
+            ],
+            "description": "Optional qualified native Germany location partition. Omit for the complete site."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "first_page_total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "Frozen native TotalJobsCount from the first page; required for continuation."
+          }
+        },
+        "required": [
+          "board_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "personio_detail",
+      "description": "Read an exact verified Personio primary advert. Preserve complete primary public HTML/text, separate About us context, native sections/header and source JobPosting projection. XML can omit company context or translations. No account, form, script, media, application or contact request; no original-clock, working-language or applicant-fit inference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_url": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "job_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "ror_directory",
+      "description": "Read original complete native ROR organisation records for DE or EG from a checksum-verified immutable official full dump. Cold cache reads only the exact public release and its advertised policy-permitted ZIP; later country segments use the verified local snapshot without network. All types/statuses and native fields retained; no role/career/degree filter. Use exact next_request including archive snapshot digest. A research-organisation directory is not all employers, job worksites, vacancies, hiring, applicant eligibility or country/week completeness. Requires operator JOB_MARKET_CAPTURE_DIR.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{3,11}$",
+            "maxLength": 12
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "DE",
+              "EG"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 200
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "record_id",
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "ror_release",
+      "description": "Resolve the official public ROR concept to its advertised immutable record, returning any native wait deadline without following redirects. Or read an exact discovered record’s complete release metadata, count, archive and checksum. Public HTML only, no denied Zenodo API, accounts, scripts or subscriptions. Dataset metadata is not vacancy supply. Honour record_read_not_before before the next call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{3,11}$",
+            "maxLength": 12
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "search_arbeitnow",
+      "description": "Search Arbeitnow's public Germany-focused job-board API and filter locally. Useful for English/Germany startup and tech roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "remote": {
+            "type": "boolean"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        }
+      }
+    },
+    {
+      "name": "search_himalayas",
+      "description": "Search Himalayas' public remote-jobs API. Useful for English-first remote roles with country, seniority, employment type, and salary data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free-text job search query."
+          },
+          "country": {
+            "type": "string",
+            "description": "Optional country filter such as Germany, Egypt, United States, or DE."
+          },
+          "worldwide": {
+            "type": "boolean",
+            "description": "If true, request worldwide-only jobs."
+          },
+          "seniority": {
+            "type": "string",
+            "description": "Optional seniority filter, for example Manager, Director, Senior."
+          },
+          "employment_type": {
+            "type": "string",
+            "description": "Optional employment type, for example Full Time, Part Time, Contractor."
+          },
+          "sort": {
+            "type": "string",
+            "description": "Optional sort, for example recent or salaryDesc."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 20
+          }
+        }
+      }
+    },
+    {
+      "name": "search_jobicy",
+      "description": "Search Jobicy's public remote-jobs API. Useful for Europe/global remote roles and startup-friendly scans.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword/tag search over title and description."
+          },
+          "geo": {
+            "type": "string",
+            "description": "Optional Jobicy region slug, for example europe, usa, canada, latam, apac."
+          },
+          "industry": {
+            "type": "string",
+            "description": "Optional Jobicy industry/category slug."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        }
+      }
+    },
+    {
+      "name": "search_public_jobs",
+      "description": "Search stable no-token public job APIs: Arbeitnow, Remotive, RemoteOK, Jobicy, Himalayas, and The Muse. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Role or keyword query."
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional location filter."
+          },
+          "remote": {
+            "type": "boolean",
+            "description": "If true, keep remote jobs where the source exposes it."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional tag keywords to match."
+          },
+          "max_per_source": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "Maximum returned jobs per source."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "search_remoteok",
+      "description": "Search RemoteOK's public jobs API and filter locally. Useful for English-first remote roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        }
+      }
+    },
+    {
+      "name": "search_remotive",
+      "description": "Search Remotive's public remote-jobs API. Useful for English-first remote and startup roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        }
+      }
+    },
+    {
+      "name": "search_themuse",
+      "description": "Search The Muse public jobs API. Useful for international/remote company scans; weaker for German-local coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free-text keyword filter applied locally."
+          },
+          "location": {
+            "type": "string",
+            "description": "The Muse location filter, for example Remote or Germany."
+          },
+          "category": {
+            "type": "string",
+            "description": "The Muse category filter, for example Engineering, Project Management, Customer Success."
+          },
+          "company": {
+            "type": "string",
+            "description": "Optional company filter."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        }
+      }
+    },
+    {
+      "name": "search_workable",
+      "description": "Search Workable's public cross-customer job board. Useful for broad international startup/SMB roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Role or keyword query."
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional location filter."
+          },
+          "workplace": {
+            "type": "string",
+            "description": "Optional workplace filter, for example remote, hybrid, or on_site."
+          },
+          "page_token": {
+            "type": "string",
+            "description": "Optional Workable nextPageToken from a previous response."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "successfactors_capabilities",
+      "description": "Offline original SAP RMK list/detail contracts and qualified origins. The separately discovered modern SAP front remains a separate unimplemented transport.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "successfactors_detail",
+      "description": "Read an exact returned RMK posting URI and preserve its complete primary description, full job display, distinct URL-site/requisition identities and raw contract/date fields. No account, alert or application operation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_url": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "job_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "successfactors_inventory",
+      "description": "Read a complete native RMK page with native range, row, country, sort and advertised continuation reconciliation. No role/department/career-status selection. A current employer partition is not historical or national coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact independently verified legacy RMK search URL from capabilities."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "DE",
+              "EG"
+            ],
+            "description": "Optional qualified native country partition. Omit for the whole legacy board."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "first_page_total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "Frozen native first-page total; required for every continuation."
+          }
+        },
+        "required": [
+          "board_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "teamtailor_capabilities",
+      "description": "Offline original anonymous Teamtailor careers-feed contracts, exact allowed origins and employer-seed requirements. This is separate from the secret-key account API. No network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "teamtailor_detail",
+      "description": "Acquire the same full unfiltered native career feeds and select one exact returned native GUID. Returns complete native description and body/schema/RSS variants; absence is a source limitation, never a fabricated empty posting or a guessed URL. Source evidence is not person fit or application readiness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "careers_origin": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact official-employer-verified HTTPS *.teamtailor.com career origin or one of the explicitly verified custom origins in capabilities. No path, query, key or account host."
+          },
+          "job_id": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+          }
+        },
+        "required": [
+          "careers_origin",
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "teamtailor_inventory",
+      "description": "Read the exact employer careers site public API catalogue, full native JSON/RSS job feeds and advertised count. Reconcile every GUID/URL/title, preserve full description/schema/RSS variants and raw dates/remote/location facts. No role, keyword, country or candidate selection. Native counts do not establish employer/weekly/country coverage. No account API, auth, apply, contact or subscription.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "careers_origin": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact official-employer-verified HTTPS *.teamtailor.com career origin or one of the explicitly verified custom origins in capabilities. No path, query, key or account host."
+          }
+        },
+        "required": [
+          "careers_origin"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "workday_capabilities",
+      "description": "Offline original anonymous Workday public CXS list/detail contracts, exact board seed requirements and limitations. No network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "workday_detail",
+      "description": "Read the full native CXS jobDescription for an exact /job/... path returned by the same identified board. Checks returned tenant, site and posting path. Preserves all native description markup/text and qualified dates, without claiming browser-visible or independently reviewed content. No application form, account, candidate, contact or subscription endpoint.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact HTTPS *.wdN.myworkdayjobs.com/[locale/]site board URL verified from the official employer careers authority. Never guess a tenant."
+          },
+          "external_path": {
+            "type": "string",
+            "maxLength": 1800
+          }
+        },
+        "required": [
+          "board_url",
+          "external_path"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "workday_inventory",
+      "description": "Read one complete native unfiltered Workday employer-board page. Follow the exact returned continuation, including first_page_total: later native totals can be zero with jobs, while out-of-range offsets can reset to page one. First-page count is continuation state, not a fresh later-page total. Preserves scoped external-path IDs and raw source dates. Empty facets/search text fixed; no role/candidate selection. Compare IDs across all pages; no country/employer census. Failed reads have null counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Exact HTTPS *.wdN.myworkdayjobs.com/[locale/]site board URL verified from the official employer careers authority. Never guess a tenant."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 20
+          },
+          "first_page_total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Exact initial native total carried by returned continuation; required for nonzero offset."
+          }
+        },
+        "required": [
+          "board_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

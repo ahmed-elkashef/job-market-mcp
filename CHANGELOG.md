@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.36 — 2026-12-15
+
+- List all 100 read-only tools from the release catalogue. Start only the backend a tool needs and share startup across simultaneous calls within one server.
+- Report idle, starting, ready and unavailable backends separately. Check the live approved tool definitions before dispatch. A mismatch returns an explicit source limit.
+- Keep the 101 registered sources and the Python 0.3.10 wheel unchanged.
+
 ## 0.4.35 — 2026-11-09
 
 - Use the documented Jobicy public API and a 100-record request. Check the source’s echoed filters, returned count and terminal cursor before accepting a page. Preserve complete returned job fields.

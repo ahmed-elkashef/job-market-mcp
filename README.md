@@ -1,5 +1,9 @@
 # Job Market MCP
 
+Release v0.4.36 starts each backend on its first tool call. Listing the 100
+read-only tools and inspecting the registry start no backend processes.
+Python source adapters remain at 0.3.10.
+
 Release v0.4.35 uses the documented Jobicy public feed and validates page counts,
 filter echoes and cursor completion. Python source adapters are 0.3.10.
 
@@ -89,9 +93,9 @@ The original Egypt-only `node index.mjs` entrypoint remains available. Python im
 | [Germany](countries/de/README.md) | Structured BA jobs; salary, study and training; original StepStone, Interamt and public student-board readers | `de_ba_`, `de_stepstone_`, `de_public_` |
 | [Shared](shared/README.md) | Native public feeds, complete snapshot/detail retrieval, direct ATS boards and public client-project reads | `shared_` |
 
-Four catalogue tools work without acquiring jobs:
+The server lists tools from the release catalogue. Each backend starts on its first routed call and stays available for the session. The four catalogue tools work without starting backends or acquiring jobs.
 
-- `list_countries`: packages and actual local backend readiness.
+- `list_countries`: packages and local backend readiness. An idle backend has yet to start.
 - `list_country_sources`: national and shared sources, current implementation gaps and access conditions.
 - `source_capabilities`: one source's supported routes, fixed arguments and native tool schemas.
 - `plan_country_scan`: a plan for explicit geography and offset-aware `[from,to)` dates, retaining unresolved sources.

@@ -15,9 +15,13 @@ and directory-versus-vacancy boundaries are documented in
 
 ## Execution
 
-The unified server starts five owned stdio backends: Egypt, German BA, German StepStone shared public sources and the new original Interamt reader. Each executable is inside this checkout. Python source paths are bound to this checkout, with a caller-selected Python runtime. No sibling checkout is a runtime dependency.
+The unified server owns five possible stdio backends for Egypt, German BA, German public services, StepStone and shared public sources. Each executable comes from this checkout. The caller selects the Python interpreter.
 
-The federation discovers only an explicit audited read-tool allowlist, preserves native schemas and complete results, namespaces tools and exposes backend readiness. A failing optional backend does not erase the country registry or working tools. New backend tools are not inherited automatically. Stderr is drained locally, not copied into a public tool result. Complete oversized responses become a source limit, never sliced job bodies. Shutdown closes the owned subprocesses.
+The release includes the native read-only tool descriptors in `lib/tools.json`. Listing tools, inspecting readiness and planning scans use local metadata. A backend starts on its first routed call. Concurrent callers in the same server share its startup promise and reuse its client. Separate stdio sessions own separate clients. Shutdown waits for pending connections and closes each owned client.
+
+Readiness starts at `idle`, moves through `starting` and becomes `ready` after the live approved descriptors match the release. The tool count describes the catalogue. It does not establish that a provider is reachable. If validation or startup fails, the backend reports `unavailable` and the caller receives a source limit. A later call can reconnect. No failed request is replayed automatically.
+
+The allowlist in `lib/federation.mjs` controls publication. After reviewing a contract change, regenerate the catalogue with `JOB_MARKET_PYTHON="$PWD/.venv/bin/python" node scripts/build-tool-catalog.mjs`. Review the generated diff and run the federation and protocol tests. The build reads local MCP tool definitions and fails if an approved tool is missing. Tests compare all five live catalogues with the committed descriptors. Stderr stays local. Oversized responses become a source limit without truncating records.
 
 The four catalogue tools do no acquisition. Source routes are transparent native tools plus fixed arguments. A scan plan preserves explicit geography and aware `[from,to)` bounds and includes unresolved sources; it never starts a scan, monitor or personal workflow.
 
